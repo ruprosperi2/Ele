@@ -1,0 +1,634 @@
+:root {
+  --bg-deep: #120a16;
+  --bg-mid: #1c1023;
+  --card-bg: rgba(29, 17, 36, 0.62);
+  --card-border: rgba(255, 205, 222, 0.16);
+  --text-main: #fdf5f8;
+  --text-soft: #d9c3cf;
+  --text-muted: #a68c9b;
+  --rose: #f6a6c1;
+  --rose-strong: #ff7aa8;
+  --gold: #f4d3b0;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 122, 168, 0.18), transparent 45%),
+    radial-gradient(circle at 82% 85%, rgba(244, 211, 176, 0.14), transparent 45%),
+    linear-gradient(155deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #120b18 100%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#sparkles-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Luces ambientales flotantes */
+.ambient-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+  animation: floatOrb 16s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 320px;
+  height: 320px;
+  background: #ff7aa8;
+  top: -80px;
+  left: -80px;
+}
+
+.orb-2 {
+  width: 280px;
+  height: 280px;
+  background: #f4d3b0;
+  bottom: -60px;
+  right: -70px;
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  width: 220px;
+  height: 220px;
+  background: #9c5de6;
+  top: 45%;
+  right: 12%;
+  opacity: 0.22;
+  animation-delay: -9s;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(26px, -22px) scale(1.08);
+  }
+}
+
+/* Contenedor principal */
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px 40px;
+}
+
+.card {
+  width: 100%;
+  max-width: 680px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  padding: 36px 28px 30px;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Badge superior */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 205, 222, 0.2);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.03em;
+  margin-bottom: 22px;
+}
+
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rose-strong);
+  box-shadow: 0 0 10px var(--rose-strong);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+/* Retrato protagonista de Ele */
+.avatar-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  margin: 0 auto 20px;
+  animation: avatarFloat 5.5s ease-in-out infinite;
+}
+
+.avatar-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 138, 180, 0.45) 0%, rgba(244, 211, 176, 0.2) 50%, transparent 72%);
+  filter: blur(14px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.avatar-ring {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd1e1 0%, var(--rose-strong) 45%, var(--gold) 100%);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(255, 122, 168, 0.35);
+  cursor: pointer;
+  display: block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.avatar-ring:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.5),
+    0 0 34px rgba(255, 122, 168, 0.55);
+}
+
+.avatar-ring:active {
+  transform: scale(0.97);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 63% 16%;
+  display: block;
+  border: 3px solid #1c1023;
+  background: #fff5f8;
+}
+
+.avatar-sparkle {
+  position: absolute;
+  z-index: 2;
+  color: var(--gold);
+  pointer-events: none;
+  text-shadow: 0 0 12px rgba(244, 211, 176, 0.9);
+  animation: twinkleStar 2.8s ease-in-out infinite;
+}
+
+.avatar-sparkle.s1 {
+  top: 4px;
+  right: 4px;
+  font-size: 1rem;
+}
+
+.avatar-sparkle.s2 {
+  bottom: 10px;
+  left: 2px;
+  font-size: 0.78rem;
+  color: var(--rose);
+  animation-delay: -1.4s;
+}
+
+@keyframes avatarFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.75) rotate(18deg);
+  }
+}
+
+/* Encabezado */
+.eyebrow {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--rose);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.6rem, 7vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.02;
+  color: var(--text-main);
+  margin-bottom: 16px;
+}
+
+h1 span {
+  font-style: italic;
+  background: linear-gradient(120deg, #ffd1e1 0%, var(--rose-strong) 48%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  max-width: 520px;
+  margin: 0 auto 30px;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+/* Cronómetro */
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.time-box {
+  position: relative;
+  padding: 18px 8px 16px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 210, 228, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.time-box:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 166, 198, 0.4);
+}
+
+.time-value {
+  display: block;
+  font-size: clamp(1.9rem, 5.4vw, 3rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  background: linear-gradient(180deg, #ffffff 10%, #f7d5e2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.time-label {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Barra de progreso */
+.progress-block {
+  margin: 0 auto 30px;
+  max-width: 520px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+#progress-percent {
+  color: var(--gold);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--rose-strong), var(--gold));
+  box-shadow: 0 0 14px rgba(255, 122, 168, 0.6);
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tarjeta Polaroid interactiva */
+.polaroid-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 26px;
+}
+
+.polaroid {
+  width: 100%;
+  max-width: 340px;
+  padding: 14px 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255, 245, 249, 0.11), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 214, 230, 0.22);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+  transform: rotate(-1.2deg);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.45);
+}
+
+.polaroid.shake {
+  animation: gentleShake 0.42s ease;
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: rotate(-1.2deg); }
+  25% { transform: rotate(-4deg); }
+  50% { transform: rotate(2.5deg); }
+  75% { transform: rotate(-2.5deg); }
+}
+
+.polaroid-photo {
+  position: relative;
+  height: 205px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #22132b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-blur-art {
+  position: absolute;
+  inset: -20px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 130, 175, 0.55), transparent 52%),
+    radial-gradient(circle at 75% 70%, rgba(244, 211, 176, 0.45), transparent 55%),
+    radial-gradient(circle at 55% 45%, rgba(164, 96, 230, 0.4), transparent 55%);
+  filter: blur(26px);
+  transform: scale(1.1);
+}
+
+.lock-overlay {
+  position: relative;
+  z-index: 1;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.lock-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(18, 10, 22, 0.55);
+  border: 1px solid rgba(255, 214, 230, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+
+.lock-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lock-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.lock-sub {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  margin-bottom: 6px;
+}
+
+.peek-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 200, 220, 0.35);
+  background: rgba(255, 122, 168, 0.22);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.peek-btn:hover {
+  background: rgba(255, 122, 168, 0.38);
+  box-shadow: 0 0 18px rgba(255, 122, 168, 0.35);
+}
+
+.peek-btn:active {
+  transform: scale(0.96);
+}
+
+.polaroid-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px 0;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+.caption-date {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* Pie de página */
+.footer {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.footer strong {
+  color: var(--rose);
+  font-weight: 600;
+}
+
+.avatar-ring,
+.peek-btn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(26, 15, 34, 0.95);
+  border: 1px solid rgba(255, 180, 208, 0.35);
+  color: var(--text-main);
+  padding: 12px 18px;
+  border-radius: 18px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  z-index: 10;
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive móvil */
+@media (max-width: 520px) {
+  .page {
+    padding: 18px 12px 32px;
+  }
+
+  .card {
+    padding: 24px 16px 22px;
+    border-radius: 24px;
+  }
+
+  .badge {
+    font-size: 0.72rem;
+    padding: 6px 12px;
+    margin-bottom: 18px;
+  }
+
+  .avatar-wrap {
+    width: 126px;
+    height: 126px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: clamp(2.3rem, 10vw, 2.9rem);
+    margin-bottom: 12px;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+  }
+
+  .countdown {
+    gap: 7px;
+    margin-bottom: 20px;
+  }
+
+  .time-box {
+    padding: 12px 4px 11px;
+    border-radius: 14px;
+  }
+
+  .time-value {
+    font-size: clamp(1.45rem, 6.2vw, 1.9rem);
+  }
+
+  .time-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+  }
+
+  .polaroid {
+    max-width: 300px;
+    padding: 12px 12px 14px;
+  }
+
+  .polaroid-photo {
+    height: 185px;
+  }
+
+  .polaroid-caption {
+    font-size: 0.76rem;
+  }
+}

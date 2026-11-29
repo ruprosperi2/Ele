@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Ele ✨ | Cuenta regresiva al 2 de noviembre</title>
+  <meta name="description" content="Una promesa pendiente y una cuenta regresiva especial para Eleirys rumbo al 2 de noviembre." />
+
+  <!-- Vista previa bonita al compartir por WhatsApp / redes -->
+  <meta property="og:title" content="Para Ele ✨ — Cuenta regresiva al 2 de noviembre" />
+  <meta property="og:description" content="Hay una foto pendiente de regalo... y aquí contamos cada segundo hasta mi cumpleaños." />
+  <meta property="og:image" content="ele.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#140c18" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo animado sutil de destellos -->
+  <canvas id="sparkles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Luces ambientales -->
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <div class="ambient-orb orb-3" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="card" aria-label="Cuenta regresiva para Ele">
+      <div class="badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span id="target-date-label">Promesa oficial · 2 de noviembre</span>
+      </div>
+
+      <header class="hero">
+        <div class="avatar-wrap">
+          <button type="button" class="avatar-ring" id="ele-avatar" aria-label="Ilustración de Ele">
+            <img src="ele.png" alt="Ilustración de Ele" class="avatar-img" />
+          </button>
+          <span class="avatar-sparkle s1" aria-hidden="true">✦</span>
+          <span class="avatar-sparkle s2" aria-hidden="true">✦</span>
+        </div>
+        <p class="eyebrow">Para Eleirys</p>
+        <h1>
+          Cuenta regresiva,<br />
+          <span>Ele</span>
+        </h1>
+        <p class="subtitle" id="subtitle-text">
+          Esa foto de una sola vez me dejó pensando… pero quedamos en algo:
+          me la regalas en mi cumpleaños. Aquí contamos exactamente cuánto falta
+          para cobrar ese regalo.
+        </p>
+      </header>
+
+      <!-- Cronómetro -->
+      <div class="countdown" id="countdown" role="timer" aria-live="polite">
+        <div class="time-box">
+          <span class="time-value" id="days">00</span>
+          <span class="time-label">Días</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="hours">00</span>
+          <span class="time-label">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="minutes">00</span>
+          <span class="time-label">Minutos</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="seconds">00</span>
+          <span class="time-label">Segundos</span>
+        </div>
+      </div>
+
+      <!-- Barra de progreso del año -->
+      <div class="progress-block" aria-label="Progreso hacia el 2 de noviembre">
+        <div class="progress-header">
+          <span>Camino al 2 de noviembre</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Polaroid bloqueada interactiva -->
+      <div class="polaroid-wrapper">
+        <div class="polaroid" id="polaroid-card">
+          <div class="polaroid-photo">
+            <div class="photo-blur-art" aria-hidden="true"></div>
+            <div class="lock-overlay" id="lock-overlay">
+              <div class="lock-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
+                  <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
+                </svg>
+              </div>
+              <p class="lock-title" id="lock-title">Espacio reservado</p>
+              <p class="lock-sub" id="lock-sub">Esperando tu regalo el 2 de noviembre</p>
+              <button type="button" class="peek-btn" id="peek-btn">
+                ¿Y si me la adelantas? 😉
+              </button>
+            </div>
+          </div>
+          <div class="polaroid-caption">
+            <span>📸 La famosa foto de una sola vez</span>
+            <span class="caption-date">02 · 11</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <p>Hecho con paciencia (o casi) para <strong>Ele</strong> ✨</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Toast interactivo -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
